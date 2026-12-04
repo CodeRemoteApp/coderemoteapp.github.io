@@ -1,6 +1,6 @@
 ---
 name: release
-description: Publish the website by pushing main, which GitHub Pages deploys to https://coderemoteapp.github.io/web/. Restamps asset hashes first. Use only when the user runs /release or explicitly asks to release, publish or deploy the website.
+description: Publish the website by pushing main, which GitHub Pages deploys to https://coderemoteapp.github.io/. Restamps asset hashes first. Use only when the user runs /release or explicitly asks to release, publish or deploy the website.
 disable-model-invocation: true
 ---
 
@@ -50,6 +50,6 @@ git push origin main
 ## 4. Report and stop
 
 Don't wait for the Pages deploy. One short summary: the commits that went out, and where to
-follow the deploy (`https://github.com/CodeRemoteApp/web/actions`); the site updates at
-https://coderemoteapp.github.io/web/ within a few minutes, and visitors may see cached pages for
+follow the deploy (`https://github.com/CodeRemoteApp/coderemoteapp.github.io/actions`); the site updates at
+https://coderemoteapp.github.io/ within a few minutes, and visitors may see cached pages for
 up to 10 more.
