@@ -6,4 +6,4 @@ npm
 Homebrew
 macOS/Linux
 CommitPlus
-Loopie
+Meet

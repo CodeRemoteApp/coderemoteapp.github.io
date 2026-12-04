@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 140 744 744">
+  <style>.dot{fill:#141413}@media (prefers-color-scheme:dark){.dot{fill:#FAF9F5}}</style>
+  <path fill="#FAB500" d="M831.6 342A362 362 0 1 1 587.3 157.9a42 42 0 0 1-17.5 82.2A278 278 0 1 0 757.4 381.5a42 42 0 0 1 74.2-39.5Z"/>
+  <circle class="dot" cx="713.6" cy="244.5" r="46"/>
+  <circle fill="#B9790B" cx="512" cy="512" r="212"/>
+</svg>
