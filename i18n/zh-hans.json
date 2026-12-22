@@ -1746,5 +1746,9 @@
 	"256c0dc3": {
 		"en": "The app and the CLI have no analytics and no tracking. Your files and commands never reach us.",
 		"text": "应用和 CLI 都没有统计分析、没有追踪。你的文件和命令不会到达我们这里。"
+	},
+	"036b18f0": {
+		"en": "Portfolio",
+		"text": "作品集"
 	}
 }
