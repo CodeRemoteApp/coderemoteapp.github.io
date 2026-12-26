@@ -22,7 +22,11 @@ export const ENGLISH_ONLY = ['privacy.html', 'terms.html'];
 export const ALL_PAGES = [...TRANSLATED, ...ENGLISH_ONLY];
 
 export const sitePath = (file) => file.replace(/(^|\/)index\.html$/, '$1');
+// The address search engines get: Cloudflare Pages serves `support.html` at `/support` and redirects the
+// `.html` address there (GitHub Pages answers both).
+const publicPath = (file) => sitePath(file).replace(/\.html$/, '');
 const TRANSLATED_SITE = new Set(TRANSLATED.map(sitePath));
+const TRANSLATED_PUBLIC = new Set(TRANSLATED.map(publicPath));
 
 export function loadTranslations(code) {
 	const file = `i18n/${code}.json`;
@@ -207,7 +211,7 @@ export function renderPage(file, lang, translations = {}) {
 
 	const here = sitePath(file);
 	const translated = TRANSLATED_SITE.has(here);
-	const pageUrl = (l) => BASE + (l.folder ? `${l.folder}/` : '') + here;
+	const pageUrl = (l) => BASE + (l.folder ? `${l.folder}/` : '') + publicPath(file);
 	const urlFor = (l) => (translated ? (l.folder ? `${l.folder}/` : '') + here : l.code === 'en' ? here : l.folder ? `${l.folder}/` : '');
 
 	const headLines = [`<link rel="canonical" href="${pageUrl(translated ? lang : LANGS[0])}">`];
@@ -277,14 +281,14 @@ function sitemap() {
 	const urls = [];
 	for (const loc of order) urls.push(loc);
 	for (const f of ALL_PAGES) {
-		const loc = BASE + sitePath(f);
+		const loc = BASE + publicPath(f);
 		if (!urls.includes(loc)) urls.push(loc);
 	}
 	const entries = [];
 	const mod = (loc) => lastmod.get(loc);
 	for (const loc of urls) {
 		const here = loc.slice(BASE.length);
-		const translated = TRANSLATED_SITE.has(here);
+		const translated = TRANSLATED_PUBLIC.has(here);
 		const alt = translated ? LANGS.map((l) => `\t\t<xhtml:link rel="alternate" hreflang="${l.lang}" href="${BASE}${l.folder ? `${l.folder}/` : ''}${here}"/>`).concat(`\t\t<xhtml:link rel="alternate" hreflang="x-default" href="${loc}"/>`) : [];
 		entries.push(entry(loc, mod(loc), alt));
 		if (translated) for (const l of OTHER) entries.push(entry(`${BASE}${l.folder}/${here}`, mod(loc), alt));

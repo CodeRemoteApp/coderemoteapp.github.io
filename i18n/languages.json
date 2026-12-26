@@ -1,5 +1,5 @@
 {
-	"base": "https://coderemoteapp.github.io/",
+	"base": "https://coderemote.bythanh.dev/",
 	"languages": [
 		{ "code": "en", "folder": "", "name": "English", "lang": "en", "label": "Language" },
 		{

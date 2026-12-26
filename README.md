@@ -1,7 +1,12 @@
 # web
 
 The Code Remote website: landing page, docs (`docs/`), privacy policy, terms of use and support.
-Plain HTML and CSS served by GitHub Pages from `main` at https://coderemoteapp.github.io/.
+Plain HTML and CSS. A push to `main` publishes to both:
+
+- https://coderemote.bythanh.dev/: the main address (canonical URLs, sitemap), on Cloudflare Pages
+  (project `bythanh-coderemote`). It serves pages without `.html`.
+- https://coderemoteapp.github.io/: the old address, on GitHub Pages. Keep it: the iOS app reads
+  `app.json` there. Don't set a custom domain in GitHub's Pages settings, it would redirect this address.
 
 After editing `style.css`, `motion.js`, `theme.js`, `tabs.js`, `beta.js` or `icon.png`, run `scripts/version-assets.sh`. It stamps
 each page's links with the file's content hash (`style.css?v=…`) so visitors get the new file
